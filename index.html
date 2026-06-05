@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OURO by Chatbot Maker | Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ==================================================== -->
+  <!-- TELA DE LOGIN                                        -->
+  <!-- ==================================================== -->
+  <div class="login-wrapper" id="loginWrapper">
+    <div class="login-card">
+      <div class="login-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" height="48">
+          <text x="10" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="64" fill="#4a54f1" letter-spacing="-2">ouro</text>
+          <text x="145" y="85" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="12" fill="#727e9b" letter-spacing="1">by Chatbot Maker</text>
+        </svg>
+      </div>
+
+      <div class="login-header">
+        <h2>Entre</h2>
+        <p>E encante seus clientes</p>
+      </div>
+
+      <button class="btn-facebook" id="facebookLoginBtn">
+        <i class="fab fa-facebook-f"></i> Entrar com Facebook
+      </button>
+
+      <div class="login-divider">ou entre com seu e-mail</div>
+
+      <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <div class="form-input-container">
+            <input type="email" id="loginEmail" placeholder="Email" required value="contato@fuctura.com.br">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <div class="form-input-container">
+            <input type="password" id="loginPassword" placeholder="Senha" required value="123456">
+            <span class="password-toggle" onclick="togglePasswordVisibility()">
+              <i class="far fa-eye" id="passwordEye"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="forgot-password">
+          <a href="#">Esqueceu a senha?</a>
+        </div>
+
+        <button type="submit" class="btn-login">Fazer login</button>
+      </form>
+
+      <div class="login-footer">
+        Não é cadastrado ainda? <a href="#">Crie sua conta</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================================================== -->
+  <!-- APP WRAPPER (DASHBOARD)                              -->
+  <!-- ==================================================== -->
+  <div class="app-wrapper" id="appWrapper">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" height="38">
+          <text x="0" y="42" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="38" fill="#4a54f1" letter-spacing="-1">ouro</text>
+          <text x="88" y="52" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="9" fill="#727e9b" letter-spacing="1">by Chatbot Maker</text>
+        </svg>
+      </div>
+
+      <!-- Active Company Selector -->
+      <div class="sidebar-company-select" id="companyDropdown">
+        <div class="company-logo">FT</div>
+        <div class="company-info">
+          <span class="company-name" id="currentCompanyName">Fuctura Tecnologia</span>
+        </div>
+        <i class="fas fa-chevron-down company-arrow"></i>
+      </div>
+
+      <!-- Menu Items with Accordion Submenus -->
+      <ul class="sidebar-menu">
+        
+        <!-- Painel -->
+        <li class="sidebar-item">
+          <div class="sidebar-link active" data-target="pagePainel" onclick="switchView('pagePainel', this)">
+            <i class="fas fa-chart-bar"></i>
+            <span>Painel</span>
+          </div>
+        </li>
+        
+        <!-- Shop (Has Submenu) -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" onclick="toggleSubmenu('submenuShop', this)">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+            <i class="fas fa-chevron-down sidebar-arrow"></i>
+          </div>
+          <ul class="submenu-list" id="submenuShop">
+            <li>
+              <div class="submenu-link" data-target="pageShopPreferences" onclick="switchView('pageShopPreferences', this)">
+                Preferências
+              </div>
+            </li>
+            <li>
+              <div class="submenu-link" data-target="pageShopCatalog" onclick="switchView('pageShopCatalog', this)">
+                Catálogo
+              </div>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Conversas (Has Submenu) -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" onclick="toggleSubmenu('submenuConversas', this)">
+            <i class="fas fa-comments"></i>
+            <span>Conversas</span>
+            <span class="sidebar-badge" id="sidebarQueueBadge" style="display:none;">0</span>
+            <i class="fas fa-chevron-down sidebar-arrow" style="margin-left:6px;"></i>
+          </div>
+          <ul class="submenu-list" id="submenuConversas">
+            <li>
+              <div class="submenu-link" data-target="pageConversasAtendimentos" onclick="switchView('pageConversasAtendimentos', this)">
+                Atendimentos
+              </div>
+            </li>
+            <li>
+              <div class="submenu-link" data-target="pageConversasScheduled" onclick="switchView('pageConversasScheduled', this)">
+                Mensagens Agendadas
+              </div>
+            </li>
+            <li>
+              <div class="submenu-link" data-target="pageConversasInternalChat" onclick="switchView('pageConversasInternalChat', this)">
+                Chat Interno
+              </div>
+            </li>
+          </ul>
+        </li>
+
+        <!-- Campanhas -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-target="pageCampanhas" onclick="switchView('pageCampanhas', this)">
+            <i class="fas fa-bullhorn"></i>
+            <span>Campanhas</span>
+          </div>
+        </li>
+
+        <!-- Fluxos -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-target="pageFluxos" onclick="switchView('pageFluxos', this)">
+            <i class="fas fa-sitemap"></i>
+            <span>Fluxos</span>
+          </div>
+        </li>
+
+        <!-- Equipe -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-target="pageEquipe" onclick="switchView('pageEquipe', this)">
+            <i class="fas fa-users"></i>
+            <span>Equipe</span>
+          </div>
+        </li>
+
+        <!-- Habilidades (Has Submenu) -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" onclick="toggleSubmenu('submenuHabilidades', this)">
+            <i class="fas fa-brain"></i>
+            <span>Habilidades</span>
+            <i class="fas fa-chevron-down sidebar-arrow"></i>
+          </div>
+          <ul class="submenu-list" id="submenuHabilidades">
+            <li><div class="submenu-link" data-target="pageHabilidadesPerfil" onclick="switchView('pageHabilidadesPerfil', this)">Perfil</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesAddress" onclick="switchView('pageHabilidadesAddress', this)">Endereço</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesSchedules" onclick="switchView('pageHabilidadesSchedules', this)">Horários</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesSurvey" onclick="switchView('pageHabilidadesSurvey', this)">Pesquisa de Satisfação</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesInactivity" onclick="switchView('pageHabilidadesInactivity', this)">Encerramento automático</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesArchive" onclick="switchView('pageHabilidadesArchive', this)">Arquivar Atendimento</div></li>
+            <li><div class="submenu-link" data-target="pageHabilidadesDistribution" onclick="switchView('pageHabilidadesDistribution', this)">Regras de atendimentos</div></li>
+          </ul>
+        </li>
+
+        <!-- Configurações (Has Submenu) -->
+        <li class="sidebar-item">
+          <div class="sidebar-link" onclick="toggleSubmenu('submenuSettings', this)">
+            <i class="fas fa-cog"></i>
+            <span>Configurações</span>
+            <i class="fas fa-chevron-down sidebar-arrow"></i>
+          </div>
+          <ul class="submenu-list" id="submenuSettings">
+            <li><div class="submenu-link" data-target="pageConfigGeneral" onclick="switchView('pageConfigGeneral', this)">Geral</div></li>
+            <li><div class="submenu-link" data-target="pageConfigTemplates" onclick="switchView('pageConfigTemplates', this)">Modelos de Mensagem</div></li>
+            <li><div class="submenu-link" data-target="pageConfigPlan" onclick="switchView('pageConfigPlan', this)">Meu plano</div></li>
+            <li><div class="submenu-link" data-target="pageConfigIntegrations" onclick="switchView('pageConfigIntegrations', this)">Integrações</div></li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="theme-toggle-container">
+          <span>Modo Escuro</span>
+          <label class="switch">
+            <input type="checkbox" id="themeSwitch" onchange="toggleTheme()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <!-- Agent Status Dropdown -->
+        <div class="agent-status-dropdown">
+          <div class="agent-status-trigger" onclick="toggleAgentStatusMenu()">
+            <div class="profile-avatar-container">
+              <div class="profile-avatar">NN</div>
+              <div class="status-dot" id="statusDot"></div>
+            </div>
+            <div class="profile-details">
+              <span class="profile-name">Nivaldo G Neto</span>
+              <span style="font-size:11px; color:var(--text-muted);" id="agentStatusLabel">Online</span>
+            </div>
+            <i class="fas fa-chevron-up profile-arrow" style="font-size:10px;"></i>
+          </div>
+          <div class="agent-status-menu" id="agentStatusMenu">
+            <div class="agent-status-option active" data-status="online" onclick="setAgentStatus('online')">
+              <span class="agent-status-dot" style="background:var(--success);"></span>
+              Online
+            </div>
+            <div class="agent-status-option" data-status="busy" onclick="setAgentStatus('busy')">
+              <span class="agent-status-dot" style="background:var(--warning);"></span>
+              Ocupado
+            </div>
+            <div class="agent-status-option" data-status="away" onclick="setAgentStatus('away')">
+              <span class="agent-status-dot" style="background:#64748b;"></span>
+              Ausente
+            </div>
+          </div>
+        </div>
+
+        <!-- Help Center -->
+        <div class="sidebar-link" data-target="pageCentralAjuda" onclick="switchView('pageCentralAjuda', this)">
+          <i class="fas fa-question-circle"></i>
+          <span>Central de Ajuda</span>
+        </div>
+
+        <!-- Refer-a-friend -->
+        <div class="sidebar-link" data-target="pageIndiqueGanhe" onclick="switchView('pageIndiqueGanhe', this)">
+          <i class="fas fa-gift"></i>
+          <span>Indique e Ganhe</span>
+        </div>
+
+        <!-- Ctrl+K Shortcut Hint -->
+        <div class="sidebar-link" onclick="openSearchSpotlight()" style="color:var(--text-muted); font-size:12px;">
+          <i class="fas fa-search"></i>
+          <span>Busca Rápida</span>
+          <span class="kbd" style="margin-left:auto;">Ctrl K</span>
+        </div>
+
+        <!-- Collapse Button -->
+        <div class="sidebar-link" id="btnCollapseSidebar" onclick="toggleSidebarCollapse()" style="border-top: 1px solid var(--border); border-radius:0; margin-top:4px; padding-top:16px;">
+          <i class="fas fa-chevron-left" id="collapseIcon"></i>
+          <span>Esconder menu</span>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <!-- ========================================== -->
+      <!-- VIEW: PAINEL (DASHBOARD)                   -->
+      <!-- ========================================== -->
+      <section class="page-container active" id="pagePainel">
+        <div class="dashboard-title-bar">
+          <h1>Painel</h1>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-card">
+          <h2>Filtros</h2>
+          <div class="filters-grid">
+            <div class="filter-item">
+              <label for="filterCanal">Canal</label>
+              <select id="filterCanal">
+                <option value="todos">Todos</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="instagram">Instagram</option>
+                <option value="webchat">Webchat</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label for="filterInicio">Início</label>
+              <input type="date" id="filterInicio" value="2026-05-29">
+            </div>
+            <div class="filter-item">
+              <label for="filterFim">Fim</label>
+              <input type="date" id="filterFim" value="2026-06-04">
+            </div>
+            <div class="filter-buttons">
+              <button class="btn-filter-outline" onclick="exportDashboardCSV()">
+                <i class="fas fa-download"></i> Exportar
+              </button>
+              <button class="btn-filter-primary" onclick="updateDashboardMetrics()">
+                <i class="fas fa-sync-alt"></i> Atualizar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs inside Dashboard -->
+        <div class="tabs-navigation">
+          <button class="tab-btn active" id="tabConversas" onclick="switchDashboardTab('conversas')">Conversas</button>
+          <button class="tab-btn" id="tabAtendimentos" onclick="switchDashboardTab('atendimentos')">Atendimentos</button>
+          <button class="tab-btn" id="tabMarketing" onclick="switchDashboardTab('marketing')">Marketing</button>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="metrics-grid" id="metricsGrid">
+          <div class="metric-card">
+            <div class="metric-header">Contatos</div>
+            <div class="metric-value" id="metricContatos">3</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">Ativas</div>
+            <div class="metric-value" id="metricAtivas">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">Marketing</div>
+            <div class="metric-value" id="metricMarketing">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">Utilidade</div>
+            <div class="metric-value" id="metricUtilidade">0</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">Autenticação</div>
+            <div class="metric-value" id="metricAutenticacao">0</div>
+          </div>
+        </div>
+
+        <!-- Line Chart Container -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Contatos por dia</h3>
+            <button class="btn-chart-download" title="Download Gráfico">
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+          <div class="chart-body">
+            <canvas id="contactsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: SHOP - PREFERÊNCIAS                  -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageShopPreferences">
+        <div class="dashboard-title-bar">
+          <h1>Preferências do Shop</h1>
+        </div>
+
+        <div class="section-card">
+          <h3><i class="fas fa-sliders-h"></i> Configurações Gerais do E-Commerce</h3>
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="shopCheckout">Método de Checkout</label>
+              <select id="shopCheckout">
+                <option value="whatsapp">Finalizar pedido direto no WhatsApp</option>
+                <option value="external">Link de pagamento externo (Web Checkout)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="shopTax">Taxa de Entrega Padrão (R$)</label>
+              <input type="number" id="shopTax" value="7.00" step="0.50">
+            </div>
+            <div class="form-group">
+              <label for="shopPayments">Formas de Pagamento Aceitas</label>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">
+                <label style="font-weight:normal;"><input type="checkbox" checked> Pix</label>
+                <label style="font-weight:normal;"><input type="checkbox" checked> Cartão de Crédito</label>
+                <label style="font-weight:normal;"><input type="checkbox"> Dinheiro (Troco na entrega)</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn-filter-primary" onclick="alert('Configurações salvas!')">Salvar Preferências</button>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: SHOP - CATÁLOGO                      -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageShopCatalog">
+        <div class="dashboard-title-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <h1>Catálogo de Produtos</h1>
+            <button class="btn-filter-primary" onclick="openModal('addProductModal')">
+              <i class="fas fa-plus"></i> Novo Produto
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- Catalog items will be injected here by app.js -->
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONVERSAS - ATENDIMENTOS (INBOX)    -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConversasAtendimentos" style="padding: 0;">
+        <div class="conversas-container">
+          
+          <!-- Column 1: Inbox List -->
+          <div class="inbox-sidebar">
+            <div class="inbox-header">
+              <h2>Atendimentos</h2>
+              <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchChatInput" placeholder="Buscar atendimentos..." onkeyup="filterChatsList()">
+              </div>
+            </div>
+
+            <!-- Inbox Tabs (Aguardando / Em Atendimento / Fechados) -->
+            <div class="inbox-filter-tabs">
+              <button class="inbox-tab active" onclick="switchInboxTab('queue', this)">Aguardando</button>
+              <button class="inbox-tab" onclick="switchInboxTab('active', this)">Ativas</button>
+              <button class="inbox-tab" onclick="switchInboxTab('closed', this)">Fechadas</button>
+            </div>
+
+            <!-- Scrollable Contacts List -->
+            <div class="inbox-list" id="inboxList">
+              <!-- Chat list items injected by chat.js -->
+            </div>
+          </div>
+
+          <!-- Column 2: Chat Window -->
+          <div class="chat-window" id="chatWindow">
+            <div class="chat-window-header">
+              <div class="chat-header-user">
+                <div class="chat-item-avatar" id="activeChatAvatar">?</div>
+                <div class="chat-header-info">
+                  <h4 id="activeChatName">Selecione um atendimento</h4>
+                  <p id="activeChatStatus">
+                    <span class="status-indicator" style="background:#cbd5e1;"></span> Offline
+                  </p>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button class="btn-takeover" id="btnTakeover" onclick="toggleTakeover()">
+                  <i class="fas fa-user-check"></i> <span>Assumir Atendimento</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Messaging area -->
+            <div class="chat-messages" id="chatMessages">
+              <div class="message-date-separator" style="align-self:center;">Selecione um cliente para iniciar</div>
+            </div>
+
+            <!-- Typing simulator animation -->
+            <div class="typing-indicator" id="typingIndicator">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+
+            <!-- Message Input Area -->
+            <div class="chat-input-bar">
+              <button class="btn-chat-action" title="Anexar arquivo">
+                <i class="fas fa-paperclip"></i>
+              </button>
+              <button class="btn-chat-action" title="Respostas Rápidas">
+                <i class="fas fa-bolt"></i>
+              </button>
+              <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Digite uma mensagem..." onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                <button class="btn-send" onclick="sendChatMessage()">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Contact Sidebar Details -->
+          <div class="contact-sidebar" id="contactSidebar">
+            <div class="contact-sidebar-header">
+              <div class="contact-big-avatar" id="sidebarAvatar">?</div>
+              <h3 id="sidebarName">Nome do Cliente</h3>
+              <p id="sidebarChannel">WhatsApp</p>
+            </div>
+
+            <!-- Contact Data Section -->
+            <div class="contact-section">
+              <h4>Dados do Cliente</h4>
+              <div class="info-item">
+                <label>Telefone</label>
+                <span id="sidebarPhone">-</span>
+              </div>
+              <div class="info-item">
+                <label>E-mail</label>
+                <span id="sidebarEmail">-</span>
+              </div>
+              <div class="info-item">
+                <label>Criado em</label>
+                <span id="sidebarCreated">-</span>
+              </div>
+            </div>
+
+            <!-- Tags Section -->
+            <div class="contact-section">
+              <h4>Etiquetas (Tags)</h4>
+              <div class="tags-list" id="sidebarTags">
+                <!-- Tags injected dynamically -->
+              </div>
+              <div class="add-tag-container">
+                <input type="text" id="newTagInput" placeholder="Nova tag...">
+                <button class="btn-add-tag" onclick="addNewTag()">Add</button>
+              </div>
+            </div>
+
+            <!-- Private Notes Section -->
+            <div class="contact-section notes-container">
+              <h4>Notas Internas</h4>
+              <textarea id="sidebarNotes" placeholder="Escreva observações internas..." onblur="saveInternalNotes()"></textarea>
+              <p style="font-size:10px; color:var(--text-muted);">Notas salvas ao clicar fora.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONVERSAS - MENSAGENS AGENDADAS      -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConversasScheduled">
+        <div class="dashboard-title-bar">
+          <h1>Mensagens Agendadas</h1>
+        </div>
+
+        <div class="section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3><i class="fas fa-clock"></i> Disparos Programados</h3>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Quando</th>
+                  <th>Contato</th>
+                  <th>Canal</th>
+                  <th>Modelo de Mensagem</th>
+                  <th>Programado por</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="scheduledTableBody">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONVERSAS - CHAT INTERNO             -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConversasInternalChat" style="padding: 0;">
+        <div class="conversas-container">
+          <!-- Left Column: Operators -->
+          <div class="inbox-sidebar" style="width:250px;">
+            <div class="inbox-header">
+              <h2>Equipe</h2>
+            </div>
+            <div class="inbox-list" id="internalTeamList">
+              <!-- Render team members -->
+            </div>
+          </div>
+          <!-- Center Column: Private messages -->
+          <div class="chat-window" id="internalChatWindow">
+            <div class="chat-window-header">
+              <div class="chat-header-user">
+                <div class="chat-item-avatar" id="internalChatAvatar">?</div>
+                <div class="chat-header-info">
+                  <h4 id="internalChatName">Selecione um colega</h4>
+                  <p id="internalChatStatus">Offline</p>
+                </div>
+              </div>
+            </div>
+            <div class="chat-messages" id="internalChatMessages">
+              <div class="message-date-separator">Selecione um atendente para iniciar o chat interno</div>
+            </div>
+            <div class="chat-input-bar">
+              <div class="chat-input-container">
+                <input type="text" id="internalChatInput" placeholder="Enviar mensagem interna..." onkeydown="if(event.key === 'Enter') sendInternalMessage()">
+                <button class="btn-send" onclick="sendInternalMessage()">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CAMPANHAS                            -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageCampanhas" style="padding:0;">
+        
+        <!-- Sub-view 1: Campaigns List -->
+        <div class="campaigns-subview" id="campaignListView" style="padding:24px; display:block;">
+          <div class="dashboard-title-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <h1 style="font-size: 24px; color: var(--text-muted); font-weight: 500;">Campanhas / <span style="color:var(--text-main); font-weight:700;">Campanhas</span></h1>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-filter-outline" onclick="openModal('campaignFilterModal')" style="background:white;">
+                <i class="fas fa-filter"></i> Filtrar
+              </button>
+              <button class="btn-filter-outline" onclick="refreshCampaignsList()" style="background:white;">
+                <i class="fas fa-sync-alt"></i> Atualizar
+              </button>
+              <button class="btn-filter-primary" onclick="showNewCampaignForm()">
+                <i class="fas fa-plus"></i> Nova Campanha
+              </button>
+            </div>
+          </div>
+
+          <div class="section-card" style="padding: 0; overflow:hidden;">
+            <div class="table-container">
+              <table class="custom-table" style="margin-top:0;">
+                <thead>
+                  <tr style="background:var(--bg-main);">
+                    <th>Nome</th>
+                    <th>Status</th>
+                    <th>Criado por</th>
+                    <th>Data</th>
+                    <th>Contatos</th>
+                    <th>Enviados</th>
+                    <th>Entregues</th>
+                    <th>Lidos</th>
+                    <th>Respondidas</th>
+                    <th>Erros</th>
+                    <th>Falhas de P.</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignsTableBody">
+                  <!-- Campaigns records injected dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view 2: New Campaign Creation Form -->
+        <div class="campaigns-subview" id="campaignNewView" style="padding:24px; display:none;">
+          <div class="dashboard-title-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <h1 style="font-size: 24px; color: var(--text-muted); font-weight: 500;">Campanhas / <span style="color:var(--text-main); font-weight:700;">Nova Campanha</span></h1>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-filter-outline" onclick="hideNewCampaignForm()" style="background:white;">
+                <i class="fas fa-times"></i> Cancelar
+              </button>
+              <button class="btn-filter-primary" onclick="saveNewCampaign()">
+                <i class="fas fa-save"></i> Salvar
+              </button>
+            </div>
+          </div>
+
+          <div class="campaign-form-container">
+            
+            <!-- Left Form Column -->
+            <div class="campaign-form-section">
+              <h3>Informações da campanha</h3>
+              <form id="newCampaignForm">
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="campaignNameInput">Nome</label>
+                    <input type="text" id="campaignNameInput" required placeholder="Nome">
+                  </div>
+                  <div class="form-group">
+                    <label for="campaignChannelSelect">Canal</label>
+                    <select id="campaignChannelSelect">
+                      <option value="whatsapp">🟢 WhatsApp (Fuctura 9830)</option>
+                      <option value="instagram">🟣 Instagram (Fuctura Direct)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="settings-grid" style="align-items:center; margin:10px 0;">
+                  <div>
+                    <label style="font-weight:600;"><input type="checkbox" id="campaignNoExpire" checked onchange="toggleExpirationInput()"> Sem expiração</label>
+                  </div>
+                  <div>
+                    <label style="font-weight:600;"><input type="checkbox" id="campaignScheduled"> Agendar Campanha</label>
+                  </div>
+                </div>
+
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="campaignExpireInput">Data de expiração <i class="fas fa-info-circle" title="Caso os contatos não respondam até esta data, o fluxo pós expiração será ativado"></i></label>
+                    <input type="datetime-local" id="campaignExpireInput" disabled>
+                  </div>
+                  <div class="form-group">
+                    <label for="campaignPostFlow">Flow pós expiração <i class="fas fa-info-circle"></i></label>
+                    <select id="campaignPostFlow">
+                      <option value="">Nenhum</option>
+                      <option value="flow-1">Bloco de Reengajamento</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="settings-grid" style="margin-top:14px;">
+                  <div class="form-group">
+                    <label>Contatos <i class="fas fa-info-circle" title="Faça o upload do arquivo CSV com a lista de destinatários"></i></label>
+                    <button type="button" class="btn-filter-outline" onclick="document.getElementById('contactsCSVInput').click()" style="background:var(--bg-main); border-style:dashed; width:100%; height:44px; display:flex; justify-content:center;">
+                      <i class="fas fa-upload" style="margin-right:8px;"></i> <span id="csvLabel">Enviar arquivo</span>
+                    </button>
+                    <input type="file" id="contactsCSVInput" style="display:none;" onchange="handleCSVUpload(this)">
+                  </div>
+                </div>
+
+                <h3 style="margin-top:24px; border-bottom:1px solid var(--border); padding-bottom:12px;">Resposta</h3>
+                
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label for="campaignResponseBehavior">Comportamento geral</label>
+                    <select id="campaignResponseBehavior">
+                      <option value="transbordar">Transbordar</option>
+                      <option value="fluxo">Responder com Fluxo do Bot</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="campaignResponseDept">Departamento para enviar</label>
+                    <select id="campaignResponseDept">
+                      <option value="Comercial">Comercial</option>
+                      <option value="Suporte">Suporte</option>
+                      <option value="Financeiro">Financeiro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-top:14px;">
+                  <label style="font-weight:600;"><input type="checkbox" id="campaignIgnoreWallet"> Ignorar carteira de cliente <i class="fas fa-info-circle"></i></label>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Actions Column -->
+            <div class="campaign-form-section">
+              <h3>Ações</h3>
+              <div class="form-group">
+                <label for="campaignTemplateSelect">Modelo de Mensagem</label>
+                <select id="campaignTemplateSelect" onchange="updateCampaignTemplatePreview()">
+                  <option value="">Selecione o modelo</option>
+                  <option value="welcome_june">Boas vindas Junho (welcome_june)</option>
+                  <option value="promotion_ti">Promoção cursos TI (promotion_ti)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-top:20px;">
+                <label>Pré-visualização</label>
+                <div id="campaignTemplatePreview" style="border:1px solid var(--border); border-radius:8px; padding:16px; background:#e5ddd5; min-height:160px; font-size:12px; font-family:sans-serif; color:#000;">
+                  Selecione um modelo acima para ver a pré-visualização.
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:20px;">
+                <label>Botões</label>
+                <div id="campaignTemplateButtons" style="display:flex; flex-direction:column; gap:8px;">
+                  <!-- Dynamic template buttons -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Campaign CSV instructions -->
+          <div class="section-card" style="margin-top:24px;">
+            <h3><i class="fas fa-info-circle"></i> Instruções para Arquivo de Contatos</h3>
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">O arquivo de contatos deve ser no formato CSV, codificado em UTF-8, e conter uma coluna obrigatória <strong>Número*</strong> contendo os telefones dos clientes com o DDI.</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: FLUXOS (FLOW BUILDER)                -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageFluxos" style="padding: 0;">
+        <div class="flow-builder-container">
+          <div class="flow-toolbar">
+            <h2>Construtor de Fluxos do Bot</h2>
+            <div class="flow-toolbar-actions">
+              <button class="btn-filter-outline" onclick="addNewNode('message')">
+                <i class="fas fa-plus"></i> Bloco Mensagem
+              </button>
+              <button class="btn-filter-outline" onclick="addNewNode('menu')">
+                <i class="fas fa-plus"></i> Bloco Menu (Opções)
+              </button>
+              <button class="btn-filter-outline" onclick="addNewNode('human')">
+                <i class="fas fa-plus"></i> Bloco Humano
+              </button>
+              <button class="btn-filter-primary" onclick="saveFlowConfig()">
+                <i class="fas fa-save"></i> Salvar Fluxo
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas containing flow blocks -->
+          <div class="flow-canvas" id="flowCanvas">
+            <!-- Flow nodes rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - PERFIL                 -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesPerfil">
+        <div class="dashboard-title-bar">
+          <h1>Perfil do Usuário</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:960px;">
+          <div class="section-card">
+            <h3><i class="fas fa-user"></i> Informações Pessoais</h3>
+            <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+              <div class="profile-avatar" style="width:72px; height:72px; font-size:24px;">NN</div>
+              <div>
+                <button class="btn-filter-outline" style="font-size:12px; padding:6px 14px;"><i class="fas fa-camera"></i> Trocar Foto</button>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">JPG, PNG até 2MB</p>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Nome Completo</label>
+              <input type="text" value="Nivaldo G Neto" id="perfilNome" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" value="nivaldo@fuctura.com.br" id="perfilEmail" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Celular</label>
+              <input type="text" value="(81) 98888-7777" id="perfilPhone" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Cargo / Função</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option selected>Gerente</option>
+                <option>Administrador</option>
+                <option>Atendente</option>
+              </select>
+            </div>
+            <button class="btn-filter-primary" onclick="alert('Perfil salvo com sucesso!')"><i class="fas fa-save"></i> Salvar Alterações</button>
+          </div>
+          <div class="section-card">
+            <h3><i class="fas fa-lock"></i> Segurança</h3>
+            <div class="form-group">
+              <label>Senha Atual</label>
+              <input type="password" placeholder="••••••••" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Nova Senha</label>
+              <input type="password" placeholder="Min. 8 caracteres" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Confirmar Nova Senha</label>
+              <input type="password" placeholder="Repita a nova senha" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <button class="btn-filter-primary" onclick="alert('Senha alterada com sucesso!')"><i class="fas fa-key"></i> Alterar Senha</button>
+            <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);">
+            <h4 style="font-size:13px; font-weight:600; margin-bottom:12px;"><i class="fas fa-bell"></i> Notificações</h4>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:400;">
+                <span>Novos atendimentos</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:400;">
+                <span>Mensagens de clientes</span>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              </label>
+              <label style="display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:400;">
+                <span>Relatórios semanais</span>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - ENDEREÇO               -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesAddress">
+        <div class="dashboard-title-bar">
+          <h1>Endereço da Empresa</h1>
+        </div>
+        <div class="section-card" style="max-width: 700px;">
+          <h3><i class="fas fa-map-marker-alt"></i> Localização da Empresa</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Essas informações são exibidas no rodapé das mensagens automáticas enviadas aos clientes.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div class="form-group">
+              <label>CEP</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" value="50000-000" id="endCep" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <button class="btn-filter-outline" onclick="alert('Buscando CEP...')" style="padding:10px 14px;"><i class="fas fa-search"></i></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Estado (UF)</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option>PE - Pernambuco</option>
+                <option>SP - São Paulo</option>
+                <option>RJ - Rio de Janeiro</option>
+                <option>MG - Minas Gerais</option>
+                <option>BA - Bahia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Cidade</label>
+              <input type="text" value="Recife" style="padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Bairro</label>
+              <input type="text" value="Boa Vista" style="padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Logradouro / Rua</label>
+            <input type="text" value="Av. Conde da Boa Vista" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:16px;">
+            <div class="form-group">
+              <label>Número</label>
+              <input type="text" value="100" style="padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Complemento</label>
+              <input type="text" value="Sala 302, 3º andar" style="padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+          </div>
+          <button class="btn-filter-primary" onclick="alert('Endereço salvo com sucesso!')"><i class="fas fa-save"></i> Salvar Endereço</button>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - HORÁRIOS               -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesSchedules">
+        <div class="dashboard-title-bar">
+          <h1>Horários de Atendimento</h1>
+        </div>
+        <div class="section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3 style="margin:0;"><i class="fas fa-calendar-alt"></i> Configuração de Expediente</h3>
+            <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+              <span style="color:var(--text-muted);">Status do Bot fora do expediente:</span>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+              <span style="font-weight:600; color:var(--success);">Ativo</span>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Dia da Semana</th>
+                  <th>Ativo</th>
+                  <th>Abertura</th>
+                  <th>Fechamento</th>
+                  <th>Mensagem Fora do Horário</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Segunda-feira</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="18:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Retornaremos na segunda, às 08h." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Terça-feira</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="18:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Retornaremos na terça, às 08h." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Quarta-feira</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="18:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Retornaremos na quarta, às 08h." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Quinta-feira</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="18:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Retornaremos na quinta, às 08h." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Sexta-feira</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="18:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Retornaremos na segunda, às 08h." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Sábado</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox" checked><span class="slider"></span></label></td><td><input type="time" value="08:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="time" value="12:00" style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main);"></td><td><input type="text" value="Atendimento disponível de seg a sex." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+                <tr><td><strong>Domingo</strong></td><td><label class="switch" style="margin:0;"><input type="checkbox"><span class="slider"></span></label></td><td><input type="time" value="00:00" disabled style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-muted);"></td><td><input type="time" value="00:00" disabled style="padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-muted);"></td><td><input type="text" value="Não atendemos aos domingos." style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px; background:var(--bg-main); color:var(--text-main); font-size:12px;"></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:20px;">
+            <button class="btn-filter-primary" onclick="alert('Horários de atendimento salvos!')"><i class="fas fa-save"></i> Salvar Horários</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - PESQUISA DE SATISFAÇÃO -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesSurvey">
+        <div class="dashboard-title-bar">
+          <h1>Pesquisa de Satisfação (CSAT)</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:960px;">
+          <div class="section-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 style="margin:0;"><i class="fas fa-medal"></i> Configurações da Pesquisa</h3>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div class="form-group">
+              <label>Quando Enviar</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option selected>Após encerramento do atendimento humano</option>
+                <option>Após o bot encerrar a conversa</option>
+                <option>Manual (o atendente decide)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mensagem da Pesquisa</label>
+              <textarea id="csatMsg" style="width:100%; min-height:100px; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px; resize:vertical;">Olá! Como você avalia o atendimento que recebeu? Responda com um número de 1 a 5:
+
+⭐ 1 - Muito ruim
+⭐⭐ 2 - Ruim
+⭐⭐⭐ 3 - Regular
+⭐⭐⭐⭐ 4 - Bom
+⭐⭐⭐⭐⭐ 5 - Excelente</textarea>
+            </div>
+            <div class="form-group">
+              <label>Mensagem de Agradecimento</label>
+              <textarea style="width:100%; min-height:60px; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">Obrigado pela sua avaliação! Ela nos ajuda a melhorar cada dia mais. 💛</textarea>
+            </div>
+            <button class="btn-filter-primary" onclick="alert('Pesquisa de satisfação salva!')"><i class="fas fa-save"></i> Salvar Configurações</button>
+          </div>
+          <div class="section-card">
+            <h3><i class="fas fa-chart-pie"></i> Resultados (Últimos 30 dias)</h3>
+            <div style="text-align:center; padding:16px 0;">
+              <div style="font-size:54px; font-weight:800; color:var(--primary);">4.3</div>
+              <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">Média geral de satisfação</div>
+              <div style="font-size:22px; margin-top:8px;">⭐⭐⭐⭐</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+                <span style="min-width:60px;">⭐⭐⭐⭐⭐ 5</span>
+                <div style="flex:1; background:var(--border); border-radius:4px; height:8px;"><div style="width:58%; background:var(--success); border-radius:4px; height:100%;"></div></div>
+                <span style="min-width:32px; color:var(--text-muted);">58%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+                <span style="min-width:60px;">⭐⭐⭐⭐ 4</span>
+                <div style="flex:1; background:var(--border); border-radius:4px; height:8px;"><div style="width:28%; background:#84cc16; border-radius:4px; height:100%;"></div></div>
+                <span style="min-width:32px; color:var(--text-muted);">28%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+                <span style="min-width:60px;">⭐⭐⭐ 3</span>
+                <div style="flex:1; background:var(--border); border-radius:4px; height:8px;"><div style="width:8%; background:var(--warning); border-radius:4px; height:100%;"></div></div>
+                <span style="min-width:32px; color:var(--text-muted);">8%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+                <span style="min-width:60px;">⭐⭐ 2</span>
+                <div style="flex:1; background:var(--border); border-radius:4px; height:8px;"><div style="width:4%; background:var(--danger); border-radius:4px; height:100%;"></div></div>
+                <span style="min-width:32px; color:var(--text-muted);">4%</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px;">
+                <span style="min-width:60px;">⭐ 1</span>
+                <div style="flex:1; background:var(--border); border-radius:4px; height:8px;"><div style="width:2%; background:#ef4444; border-radius:4px; height:100%;"></div></div>
+                <span style="min-width:32px; color:var(--text-muted);">2%</span>
+              </div>
+            </div>
+            <div style="margin-top:20px; background:var(--bg-main); border-radius:8px; padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px; text-align:center; font-size:12px;">
+              <div><div style="font-size:20px; font-weight:700; color:var(--primary);">148</div><div style="color:var(--text-muted);">Avaliações recebidas</div></div>
+              <div><div style="font-size:20px; font-weight:700; color:var(--success);">86%</div><div style="color:var(--text-muted);">Taxa de resposta</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - ENCERRAMENTO AUTOMÁTICO-->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesInactivity">
+        <div class="dashboard-title-bar">
+          <h1>Encerramento Automático</h1>
+        </div>
+        <div class="section-card" style="max-width: 700px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="margin:0;"><i class="fas fa-history"></i> Encerramento por Inatividade</h3>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:20px;">
+            <p style="font-size:13px; color:var(--text-muted); line-height:1.6;"><i class="fas fa-info-circle" style="color:var(--primary);"></i> Quando um atendimento ficar sem interação pelo tempo configurado, o sistema enviará automaticamente uma mensagem de aviso e encerrará a conversa. Isso evita acúmulo de chats abertos desnecessariamente.</p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+            <div class="form-group">
+              <label>Tempo de Inatividade para Avisar (minutos)</label>
+              <input type="number" value="10" min="1" max="120" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+              <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">Tempo sem resposta para enviar o aviso ao cliente.</p>
+            </div>
+            <div class="form-group">
+              <label>Tempo para Encerrar após aviso (minutos)</label>
+              <input type="number" value="5" min="1" max="60" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+              <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">Tempo após o aviso para encerrar automaticamente.</p>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Mensagem de Aviso de Inatividade</label>
+            <textarea style="width:100%; min-height:80px; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">Olá! Notei que não houve resposta nos últimos minutos. O atendimento será encerrado automaticamente em breve. Se precisar de ajuda, é só nos chamar novamente! 😊</textarea>
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:10px; font-weight:400;">
+              <input type="checkbox" checked> Enviar pesquisa de satisfação ao encerrar por inatividade
+            </label>
+          </div>
+          <div class="form-group">
+            <label style="display:flex; align-items:center; gap:10px; font-weight:400;">
+              <input type="checkbox"> Aplicar somente para atendimentos humanos (não aplicar ao bot)
+            </label>
+          </div>
+          <button class="btn-filter-primary" onclick="alert('Configuração de encerramento automático salva!')"><i class="fas fa-save"></i> Salvar Configurações</button>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - ARQUIVAR ATENDIMENTO   -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesArchive">
+        <div class="dashboard-title-bar">
+          <h1>Arquivar Atendimento</h1>
+        </div>
+        <div class="section-card" style="max-width: 700px;">
+          <h3><i class="fas fa-archive"></i> Regras de Arquivamento</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">Configure quando e como os atendimentos devem ser arquivados após o encerramento.</p>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">Arquivar ao encerrar atendimento</h4>
+                <p style="font-size:12px; color:var(--text-muted);">Move o contato automaticamente para os arquivados quando o atendimento é fechado.</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">Arquivar contatos inativos (sem conversa)</h4>
+                <p style="font-size:12px; color:var(--text-muted);">Arquiva contatos sem nenhuma conversa nos últimos 60 dias.</p>
+              </div>
+              <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <h4 style="font-size:13px; font-weight:600; margin-bottom:4px;">Manter histórico de mensagens arquivadas</h4>
+                <p style="font-size:12px; color:var(--text-muted);">Mantém o histórico completo de mensagens dos contatos arquivados.</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px;">
+              <h4 style="font-size:13px; font-weight:600; margin-bottom:8px;">Período de retenção de dados</h4>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-card); color:var(--text-main); font-size:13px;">
+                <option>Indefinidamente (padrão)</option>
+                <option>1 ano</option>
+                <option>2 anos</option>
+                <option>6 meses</option>
+              </select>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Após o prazo, os dados serão deletados permanentemente de acordo com a LGPD.</p>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <button class="btn-filter-primary" onclick="alert('Regras de arquivamento salvas!')"><i class="fas fa-save"></i> Salvar Regras</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: HABILIDADES - REGRAS DE ATENDIMENTOS -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageHabilidadesDistribution">
+        <div class="dashboard-title-bar">
+          <h1>Regras de Atendimentos</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:960px;">
+          <div class="section-card">
+            <h3><i class="fas fa-random"></i> Distribuição de Fila</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Defina como novos atendimentos são distribuídos entre os agentes disponíveis.</p>
+            <div class="form-group">
+              <label>Modo de Distribuição</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option value="round-robin">Distribuição Inteligente (Rodízio)</option>
+                <option value="manual">Manual (Atendentes puxam da fila)</option>
+                <option value="least-busy">Menos ocupado (menor fila de espera)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Limite máximo de atendimentos por agente</label>
+              <input type="number" value="10" min="1" max="100" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+              <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">Novos chats não serão distribuídos a agentes que atingirem este limite.</p>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:10px; font-weight:400;">
+                <input type="checkbox" checked> Distribuir automaticamente ao agente que estava atendendo o contato
+              </label>
+            </div>
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:10px; font-weight:400;">
+                <input type="checkbox"> Priorizar agentes do mesmo departamento
+              </label>
+            </div>
+            <button class="btn-filter-primary" onclick="alert('Regra de distribuição atualizada!')"><i class="fas fa-save"></i> Salvar Regra</button>
+          </div>
+          <div class="section-card">
+            <h3><i class="fas fa-list-ol"></i> Filas por Departamento</h3>
+            <div class="table-container">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Departamento</th>
+                    <th>Na Fila</th>
+                    <th>Agentes Online</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Suporte</strong></td><td>3</td><td>2</td><td><span class="agent-status online">Ativo</span></td></tr>
+                  <tr><td><strong>Vendas</strong></td><td>1</td><td>1</td><td><span class="agent-status online">Ativo</span></td></tr>
+                  <tr><td><strong>Financeiro</strong></td><td>0</td><td>0</td><td><span class="agent-status offline">Offline</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; margin-top:16px;">
+              <h4 style="font-size:13px; font-weight:600; margin-bottom:8px;">Mensagem de Fila Cheia</h4>
+              <textarea style="width:100%; min-height:70px; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-card); color:var(--text-main); font-size:12px;">Todos os nossos atendentes estão ocupados no momento. Você está na fila de espera. Em breve, um agente irá atendê-lo! 🙏</textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONFIGURAÇÕES - GERAL                -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConfigGeneral">
+        <div class="dashboard-title-bar">
+          <h1>Configurações Gerais</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:960px;">
+          <div class="section-card">
+            <h3><i class="fas fa-cogs"></i> Dados da Plataforma</h3>
+            <div class="form-group">
+              <label>Nome do Bot / Assistente</label>
+              <input type="text" value="Ouro Assistant" id="configBotName" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Nome da Empresa</label>
+              <input type="text" value="Fuctura Tecnologia" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+            </div>
+            <div class="form-group">
+              <label>Fuso Horário</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option selected>America/Recife (UTC-3)</option>
+                <option>America/Sao_Paulo (UTC-3)</option>
+                <option>America/Manaus (UTC-4)</option>
+                <option>America/Belem (UTC-3)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Idioma do Sistema</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option selected>Português (Brasil)</option>
+                <option>English (US)</option>
+                <option>Español</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>API Key da Plataforma</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" value="ouro_api_live_9a8b7c6d5e4f3g2h1" readonly id="apiKeyField" style="flex:1; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-muted); font-family:monospace; font-size:12px;">
+                <button class="btn-filter-outline" onclick="alert('API Key copiada!')" style="padding:10px 14px;"><i class="fas fa-copy"></i></button>
+              </div>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">Nunca compartilhe sua API Key. Use-a para integrações externas.</p>
+            </div>
+            <button class="btn-filter-primary" onclick="alert('Configurações gerais salvas!')"><i class="fas fa-save"></i> Salvar</button>
+          </div>
+          <div class="section-card">
+            <h3><i class="fas fa-window-restore"></i> Webchat Widget</h3>
+            <div class="form-group">
+              <label>Cor Principal do Widget</label>
+              <div style="display:flex; gap:10px;">
+                <input type="color" id="settingsWidgetColor" value="#4a54f1" style="width:60px; height:40px; padding:2px; border-radius:4px; cursor:pointer;" onchange="updateWidgetColorPreview(this.value)">
+                <input type="text" id="settingsWidgetColorText" value="#4a54f1" style="flex-grow:1; padding:10px; border-radius:6px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-size:13px;" oninput="updateWidgetColorPreview(this.value)">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Nome da IA / Bot</label>
+              <input type="text" id="settingsBotName" value="Ouro Assistant" style="width:100%; padding:10px; border-radius:6px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-size:13px;" oninput="updateWidgetNamePreview(this.value)">
+            </div>
+            <div class="form-group">
+              <label>Mensagem de Boas-Vindas</label>
+              <textarea id="settingsWelcomeMsg" style="width:100%; min-height:80px; padding:10px; border-radius:6px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main); font-size:13px;" oninput="updateWidgetMsgPreview(this.value)">Olá! Como posso te ajudar hoje? Escolha uma das opções abaixo.</textarea>
+            </div>
+            <div class="form-group">
+              <label>Posição do Widget na Tela</label>
+              <select style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-main); color:var(--text-main); font-size:13px;">
+                <option selected>Canto Inferior Direito</option>
+                <option>Canto Inferior Esquerdo</option>
+              </select>
+            </div>
+            <!-- Live Preview Widget -->
+            <h4 style="font-size:12px; font-weight:600; margin-bottom:10px; color:var(--text-muted);"><i class="fas fa-eye"></i> Pré-visualização</h4>
+            <div class="webchat-preview-widget">
+              <div class="webchat-preview-header" id="widgetPreviewHeader" style="background:#4a54f1;">
+                <div class="profile-avatar" style="width:24px; height:24px; font-size:10px; background:#fff; color:#4a54f1;">O</div>
+                <div style="display:flex; flex-direction:column;">
+                  <span id="widgetPreviewName" style="font-size:11px; font-weight:700;">Ouro Assistant</span>
+                  <span style="font-size:9px; opacity:0.8;">Online</span>
+                </div>
+              </div>
+              <div class="webchat-preview-body">
+                <div class="webchat-preview-message bot">
+                  <span id="widgetPreviewMsg">Olá! Como posso te ajudar hoje? Escolha uma das opções abaixo.</span>
+                </div>
+              </div>
+              <div class="webchat-preview-input">
+                <input type="text" placeholder="Digite uma mensagem..." disabled>
+                <i class="fas fa-paper-plane" style="color:var(--text-muted); font-size:11px;"></i>
+              </div>
+            </div>
+            <button class="btn-filter-primary" style="margin-top:12px;" onclick="saveWidgetConfig()"><i class="fas fa-save"></i> Salvar Widget</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONFIGURAÇÕES - MODELOS DE MENSAGEM   -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConfigTemplates">
+        <div class="dashboard-title-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <h1>Modelos de Mensagem</h1>
+            <button class="btn-filter-primary" onclick="alert('Fluxo para criar modelo no Facebook Manager.')">Criar Modelo</button>
+          </div>
+        </div>
+        <div class="section-card">
+          <h3><i class="fas fa-envelope-open-text"></i> Modelos Aprovados (Meta)</h3>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Nome do Modelo</th>
+                  <th>Categoria</th>
+                  <th>Idioma</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>welcome_june</code></td>
+                  <td>Marketing</td>
+                  <td>pt_BR</td>
+                  <td><span class="agent-status online">Aprovado</span></td>
+                  <td><button class="btn-filter-outline" style="padding:6px 12px;" onclick="alert('welcome_june')">Testar</button></td>
+                </tr>
+                <tr>
+                  <td><code>promotion_ti</code></td>
+                  <td>Marketing</td>
+                  <td>pt_BR</td>
+                  <td><span class="agent-status online">Aprovado</span></td>
+                  <td><button class="btn-filter-outline" style="padding:6px 12px;" onclick="alert('promotion_ti')">Testar</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONFIGURAÇÕES - MEU PLANO            -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConfigPlan">
+        <div class="dashboard-title-bar">
+          <h1>Meu Plano</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:960px;">
+          <div class="section-card">
+            <h3><i class="fas fa-receipt"></i> Assinatura Ativa</h3>
+            <div style="border:2px solid var(--primary); border-radius:12px; padding:20px; background:var(--bg-main); position:relative; overflow:hidden;">
+              <div style="position:absolute; top:0; right:0; background:var(--primary); color:white; padding:4px 12px; font-size:11px; font-weight:700; border-bottom-left-radius:8px;">ATUAL</div>
+              <h4 style="font-size:22px; font-weight:800; color:var(--primary); margin-bottom:4px;">Plano Ouro Pro</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">R$ 297,00 / mês</p>
+              <div style="display:flex; align-items:baseline; gap:4px; margin-bottom:16px;">
+                <span style="font-size:13px; color:var(--text-muted);">Próxima cobrança:</span>
+                <strong style="font-size:13px;">04/07/2026</strong>
+              </div>
+              <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);">
+              <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Atendentes: <strong>5 / 10</strong></div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Mensagens: <strong>Ilimitadas</strong></div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Fluxos de Bot: <strong>Ilimitados</strong></div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> WhatsApp + Instagram + Webchat</div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Campanhas de Marketing</div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Relatórios avançados</div>
+                <div style="display:flex; align-items:center; gap:8px;"><i class="fas fa-check-circle" style="color:var(--success);"></i> Suporte prioritário</div>
+              </div>
+            </div>
+            <div style="margin-top:16px; display:flex; gap:10px;">
+              <button class="btn-filter-outline" onclick="alert('Entre em contato para cancelar: suporte@chatbotmaker.io')" style="flex:1;"><i class="fas fa-times"></i> Cancelar Plano</button>
+              <button class="btn-filter-primary" onclick="alert('Redirecionando para upgrade...')" style="flex:1;"><i class="fas fa-arrow-up"></i> Fazer Upgrade</button>
+            </div>
+          </div>
+          <div class="section-card">
+            <h3><i class="fas fa-chart-bar"></i> Uso do Período</h3>
+            <div style="display:flex; flex-direction:column; gap:20px; margin-top:8px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                  <span><i class="fas fa-users"></i> Atendentes ativos</span>
+                  <span style="font-weight:700;">5 / 10</span>
+                </div>
+                <div style="background:var(--border); border-radius:4px; height:8px;"><div style="width:50%; background:var(--primary); border-radius:4px; height:100%;"></div></div>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">5 slots disponíveis</p>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                  <span><i class="fas fa-comments"></i> Conversãos WhatsApp (mai)</span>
+                  <span style="font-weight:700;">1.247 / ∞</span>
+                </div>
+                <div style="background:var(--border); border-radius:4px; height:8px;"><div style="width:100%; background:var(--success); border-radius:4px; height:100%;"></div></div>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Ilimitadas neste plano</p>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                  <span><i class="fas fa-bullhorn"></i> Campanhas enviadas</span>
+                  <span style="font-weight:700;">3 / 10</span>
+                </div>
+                <div style="background:var(--border); border-radius:4px; height:8px;"><div style="width:30%; background:var(--warning); border-radius:4px; height:100%;"></div></div>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">7 campanhas restantes neste mês</p>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+                  <span><i class="fas fa-sitemap"></i> Fluxos criados</span>
+                  <span style="font-weight:700;">2 / ∞</span>
+                </div>
+                <div style="background:var(--border); border-radius:4px; height:8px;"><div style="width:20%; background:#8b5cf6; border-radius:4px; height:100%;"></div></div>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Ilimitados neste plano</p>
+              </div>
+            </div>
+            <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);">
+            <h4 style="font-size:13px; font-weight:600; margin-bottom:12px;"><i class="fas fa-file-invoice"></i> Úlfimas Faturas</h4>
+            <div class="table-container">
+              <table class="custom-table">
+                <thead><tr><th>Período</th><th>Valor</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Mai/2026</td><td>R$ 297,00</td><td><span class="agent-status online">Pago</span></td><td><button class="btn-filter-outline" style="padding:4px 10px; font-size:11px;"><i class="fas fa-download"></i></button></td></tr>
+                  <tr><td>Abr/2026</td><td>R$ 297,00</td><td><span class="agent-status online">Pago</span></td><td><button class="btn-filter-outline" style="padding:4px 10px; font-size:11px;"><i class="fas fa-download"></i></button></td></tr>
+                  <tr><td>Mar/2026</td><td>R$ 297,00</td><td><span class="agent-status online">Pago</span></td><td><button class="btn-filter-outline" style="padding:4px 10px; font-size:11px;"><i class="fas fa-download"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONFIGURAÇÕES - INTEGRAÇÕES          -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageConfigIntegrations">
+        <div class="dashboard-title-bar">
+          <h1>Integrações da Ouro</h1>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:960px;">
+          <!-- WhatsApp -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#dcfce7; display:flex; align-items:center; justify-content:center;">
+                <i class="fab fa-whatsapp" style="font-size:24px; color:#16a34a;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">WhatsApp Business API</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Número: +55 81 9830-1234</p>
+                <span class="agent-status online" style="font-size:11px;">Conectado</span>
+              </div>
+            </div>
+            <button class="btn-filter-outline" style="border-color:var(--danger); color:var(--danger); padding:8px 14px; font-size:12px;" onclick="alert('Desconectado!')"><i class="fas fa-unlink"></i> Desconectar</button>
+          </div>
+          <!-- Instagram -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#fce7f3; display:flex; align-items:center; justify-content:center;">
+                <i class="fab fa-instagram" style="font-size:24px; color:#db2777;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">Instagram Direct</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">@fuctura.tecnologia</p>
+                <span class="agent-status offline" style="font-size:11px;">Desconectado</span>
+              </div>
+            </div>
+            <button class="btn-filter-primary" style="padding:8px 14px; font-size:12px;" onclick="alert('Redirecionando para login no Instagram...')"><i class="fab fa-instagram"></i> Conectar</button>
+          </div>
+          <!-- Facebook Messenger -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#dbeafe; display:flex; align-items:center; justify-content:center;">
+                <i class="fab fa-facebook-messenger" style="font-size:24px; color:#2563eb;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">Facebook Messenger</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Página: Fuctura Tecnologia</p>
+                <span class="agent-status offline" style="font-size:11px;">Desconectado</span>
+              </div>
+            </div>
+            <button class="btn-filter-primary" style="padding:8px 14px; font-size:12px;" onclick="alert('Redirecionando para login no Facebook...')"><i class="fab fa-facebook"></i> Conectar</button>
+          </div>
+          <!-- Google Analytics -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#fef3c7; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-chart-line" style="font-size:24px; color:#d97706;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">Google Analytics 4</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Rastreie eventos do bot</p>
+                <span class="agent-status offline" style="font-size:11px;">Não configurado</span>
+              </div>
+            </div>
+            <button class="btn-filter-outline" style="padding:8px 14px; font-size:12px;" onclick="alert('Cole seu ID de mensuramento GA4 nas configurações.')"><i class="fas fa-cog"></i> Configurar</button>
+          </div>
+          <!-- Webhook -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#f3e8ff; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-code" style="font-size:24px; color:#7c3aed;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">Webhook / API Externa</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Dispare eventos para seu sistema</p>
+                <span class="agent-status online" style="font-size:11px;">Configurado</span>
+              </div>
+            </div>
+            <button class="btn-filter-outline" style="padding:8px 14px; font-size:12px;" onclick="alert('Editar URL do Webhook: https://api.fuctura.com.br/ouro-webhook')"><i class="fas fa-edit"></i> Editar</button>
+          </div>
+          <!-- RD Station -->
+          <div class="section-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#ecfdf5; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-funnel-dollar" style="font-size:24px; color:#059669;"></i>
+              </div>
+              <div>
+                <h4 style="font-size:14px; font-weight:700;">RD Station CRM</h4>
+                <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Sincronize leads automaticamente</p>
+                <span class="agent-status offline" style="font-size:11px;">Desconectado</span>
+              </div>
+            </div>
+            <button class="btn-filter-primary" style="padding:8px 14px; font-size:12px;" onclick="alert('Conecte sua conta RD Station inserindo o Token de API.')"><i class="fas fa-plug"></i> Conectar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW: EQUIPE                               -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageEquipe">
+        <div class="dashboard-title-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>Gerenciamento de Equipe</h1>
+            <button class="btn-filter-primary" onclick="openModal('addAgentModal')">
+              <i class="fas fa-user-plus"></i> Adicionar Atendente
+            </button>
+          </div>
+        </div>
+
+        <!-- Team Table Card -->
+        <div class="section-card">
+          <h3><i class="fas fa-users-cog"></i> Atendentes Cadastrados</h3>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Atendente</th>
+                  <th>E-mail</th>
+                  <th>Função</th>
+                  <th>Departamento</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="agentsTableBody">
+                <!-- Dynamically rendered agents -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Departments management -->
+        <div class="section-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3><i class="fas fa-layer-group"></i> Departamentos & Filas</h3>
+            <button class="btn-filter-outline" onclick="openModal('addDeptModal')">
+              <i class="fas fa-plus"></i> Novo Departamento
+            </button>
+          </div>
+          <div class="table-container">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Departamento</th>
+                  <th>Descrição</th>
+                  <th>Regra de Transbordo</th>
+                  <th>Qtd. Atendentes</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="deptsTableBody">
+                <!-- Dynamically rendered depts -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW: CONFIGURAÇÕES (LEGACY)               -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageSettings">
+        <div class="dashboard-title-bar">
+          <h1>Configurações do Canal</h1>
+        </div>
+
+        <div class="settings-grid">
+          
+          <!-- Widget Settings -->
+          <div class="section-card">
+            <h3><i class="fas fa-window-restore"></i> Webchat Widget</h3>
+            <div class="form-group">
+              <label for="settingsWidgetColor">Cor Principal do Widget</label>
+              <div style="display:flex; gap:10px;">
+                <input type="color" id="settingsWidgetColor" value="#4a54f1" style="width:60px; height:40px; padding:2px; border-radius:4px; cursor:pointer;" onchange="updateWidgetColorPreview(this.value)">
+                <input type="text" id="settingsWidgetColorText" value="#4a54f1" style="flex-grow:1; padding:10px; border-radius:4px; border:1px solid var(--border);" oninput="updateWidgetColorPreview(this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="settingsBotName">Nome da IA / Bot</label>
+              <div class="form-input-container">
+                <input type="text" id="settingsBotName" value="Ouro Assistant" oninput="updateWidgetNamePreview(this.value)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="settingsWelcomeMsg">Mensagem de Boas-Vindas</label>
+              <textarea id="settingsWelcomeMsg" style="width:100%; min-height:80px; padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);" oninput="updateWidgetMsgPreview(this.value)">Olá! Como posso te ajudar hoje? Escolha uma das opções abaixo.</textarea>
+            </div>
+            
+            <button class="btn-filter-primary" onclick="saveWidgetConfig()">
+              <i class="fas fa-save"></i> Salvar Configuração
+            </button>
+          </div>
+
+          <!-- Live Preview Widget -->
+          <div class="section-card" style="display:flex; flex-direction:column; justify-content:center;">
+            <h3><i class="fas fa-eye"></i> Visualização em Tempo Real</h3>
+            <div class="webchat-preview-widget">
+              <div class="webchat-preview-header" id="widgetPreviewHeader" style="background:#4a54f1;">
+                <div class="profile-avatar" style="width:24px; height:24px; font-size:10px; background:#fff; color:#4a54f1;">O</div>
+                <div style="display:flex; flex-direction:column;">
+                  <span id="widgetPreviewName" style="font-size:11px; font-weight:700;">Ouro Assistant</span>
+                  <span style="font-size:9px; opacity:0.8;">Online</span>
+                </div>
+              </div>
+              <div class="webchat-preview-body">
+                <div class="webchat-preview-message bot">
+                  <span id="widgetPreviewMsg">Olá! Como posso te ajudar hoje? Escolha uma das opções abaixo.</span>
+                </div>
+              </div>
+              <div class="webchat-preview-input">
+                <input type="text" placeholder="Digite uma mensagem..." disabled>
+                <i class="fas fa-paper-plane" style="color:var(--text-muted); font-size:11px;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW: CENTRAL DE AJUDA                     -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageCentralAjuda">
+        <div class="dashboard-title-bar text-center" style="margin-bottom:30px; text-align:center;">
+          <h1>Central de Ajuda</h1>
+          <p style="color:var(--text-muted); margin-top:4px;">Como podemos ajudar você hoje?</p>
+          <div class="search-bar" style="max-width:500px; margin:20px auto 0;">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar artigos de ajuda...">
+          </div>
+        </div>
+
+        <div class="section-card" style="max-width:800px; margin:0 auto;">
+          <h3><i class="fas fa-question-circle"></i> Dúvidas Frequentes (FAQ)</h3>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; margin-top:16px;">
+            <div style="border-bottom:1px solid var(--border); padding-bottom:12px;">
+              <h4 style="font-size:14px; font-weight:700; color:var(--primary); cursor:pointer;"><i class="fas fa-chevron-right" style="font-size:10px; margin-right:8px;"></i> Como conectar o WhatsApp Business API?</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px; padding-left:18px;">Para conectar sua conta do WhatsApp Business API, acesse a página de Configurações, localize o canal WhatsApp e clique em Conectar. Você será guiado pela autenticação segura do Facebook Business Manager.</p>
+            </div>
+            
+            <div style="border-bottom:1px solid var(--border); padding-bottom:12px;">
+              <h4 style="font-size:14px; font-weight:700; color:var(--primary); cursor:pointer;"><i class="fas fa-chevron-right" style="font-size:10px; margin-right:8px;"></i> Como criar fluxos de resposta automáticos para a Ouro?</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px; padding-left:18px;">Acesse a aba 'Fluxos' no menu lateral. Use os botões no topo para adicionar novos blocos (Mensagens, Condições ou Opções). Conecte os blocos selecionando para qual bloco direcionar a resposta e salve para aplicar ao bot.</p>
+            </div>
+
+            <div>
+              <h4 style="font-size:14px; font-weight:700; color:var(--primary); cursor:pointer;"><i class="fas fa-chevron-right" style="font-size:10px; margin-right:8px;"></i> Como cadastrar novos atendentes humanos?</h4>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:6px; padding-left:18px;">Acesse a aba 'Equipe' e clique no botão 'Adicionar Atendente'. Insira o nome, e-mail corporativo, escolha a função e departamento, e clique em cadastrar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================== -->
+      <!-- VIEW: INDIQUE E GANHE                      -->
+      <!-- ========================================== -->
+      <section class="page-container" id="pageIndiqueGanhe">
+        <div class="dashboard-title-bar">
+          <h1>Indique e Ganhe</h1>
+        </div>
+
+        <div class="section-card" style="max-width:700px; margin:0 auto; text-align:center; padding:40px;">
+          <div style="font-size:54px; color:var(--warning); margin-bottom:16px;">
+            <i class="fas fa-gift"></i>
+          </div>
+          <h2 style="font-size:20px; font-weight:700; margin-bottom:8px;">Ganhe descontos indicando amigos!</h2>
+          <p style="color:var(--text-muted); font-size:14px; line-height:1.5; max-width:500px; margin:0 auto 24px;">Compartilhe seu link exclusivo. Para cada amigo que assinar qualquer plano da Ouro usando sua indicação, você e ele ganham <strong>15% de desconto</strong> nas próximas mensalidades!</p>
+
+          <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:16px; max-width:400px; margin:0 auto; display:flex; gap:10px; align-items:center;">
+            <input type="text" value="https://ouro.chatbotmaker.io/ref/fucturapromo" readonly style="flex-grow:1; border:none; background:transparent; font-family:monospace; font-size:13px; color:var(--text-main);">
+            <button class="btn-filter-primary" style="padding:8px 16px;" onclick="alert('Link copiado!')">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ==================================================== -->
+  <!-- MODALS                                               -->
+  <!-- ==================================================== -->
+  
+  <!-- Add Agent Modal -->
+  <div class="modal-overlay" id="addAgentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Adicionar Novo Atendente</h3>
+        <button class="modal-close" onclick="closeModal('addAgentModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addAgentForm" onsubmit="event.preventDefault(); submitAddAgent();">
+        <div class="form-group">
+          <label for="agentName">Nome Completo</label>
+          <div class="form-input-container">
+            <input type="text" id="agentName" required placeholder="Ex: Maria Souza">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="agentEmail">E-mail corporativo</label>
+          <div class="form-input-container">
+            <input type="email" id="agentEmail" required placeholder="Ex: maria@fuctura.com.br">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="agentRole">Função</label>
+          <select id="agentRole" style="padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="Atendente">Atendente (Agente)</option>
+            <option value="Gerente">Gerente</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="agentDept">Departamento</label>
+          <select id="agentDept" style="padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="Suporte">Suporte</option>
+            <option value="Vendas">Vendas</option>
+            <option value="Financeiro">Financeiro</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-filter-outline" onclick="closeModal('addAgentModal')">Cancelar</button>
+          <button type="submit" class="btn-filter-primary">Cadastrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Department Modal -->
+  <div class="modal-overlay" id="addDeptModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Adicionar Novo Departamento</h3>
+        <button class="modal-close" onclick="closeModal('addDeptModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addDeptForm" onsubmit="event.preventDefault(); submitAddDept();">
+        <div class="form-group">
+          <label for="deptName">Nome do Departamento</label>
+          <div class="form-input-container">
+            <input type="text" id="deptName" required placeholder="Ex: Financeiro">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="deptDesc">Descrição</label>
+          <div class="form-input-container">
+            <input type="text" id="deptDesc" required placeholder="Ex: Dúvidas sobre faturas, pagamentos e boletos">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="deptTrans">Regra de Transbordo (Sem atendentes)</label>
+          <select id="deptTrans" style="padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="Mensagem de Ausência">Enviar Mensagem de Ausência</option>
+            <option value="Direcionar para fila Geral">Direcionar para fila Geral</option>
+            <option value="Criar Ticket Off-line">Criar Ticket Off-line</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-filter-outline" onclick="closeModal('addDeptModal')">Cancelar</button>
+          <button type="submit" class="btn-filter-primary">Criar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay" id="addProductModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Adicionar Novo Produto</h3>
+        <button class="modal-close" onclick="closeModal('addProductModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="addProductForm" onsubmit="event.preventDefault(); submitAddProduct();">
+        <div class="form-group">
+          <label for="prodName">Nome do Produto</label>
+          <div class="form-input-container">
+            <input type="text" id="prodName" required placeholder="Ex: Curso de Python">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prodDesc">Descrição</label>
+          <div class="form-input-container">
+            <input type="text" id="prodDesc" required placeholder="Ex: Lógica de programação, scripts e dados.">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prodPrice">Preço (R$)</label>
+          <div class="form-input-container">
+            <input type="text" id="prodPrice" required placeholder="Ex: R$ 850,00">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-filter-outline" onclick="closeModal('addProductModal')">Cancelar</button>
+          <button type="submit" class="btn-filter-primary">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Campaigns Filters Modal -->
+  <div class="modal-overlay" id="campaignFilterModal">
+    <div class="modal-card" style="width:400px; padding:0; overflow:hidden;">
+      <div class="metric-header" style="padding:16px; font-size:14px; text-align:center;">FILTROS</div>
+      <div style="padding:24px;">
+        <div class="form-group">
+          <label>Nome</label>
+          <div class="form-input-container">
+            <input type="text" id="filterCampaignName" placeholder="Nome">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="filterCampaignStatus" style="width:100%; padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="todos">Todos</option>
+            <option value="Concluída">Concluída</option>
+            <option value="Processando">Processando</option>
+            <option value="Pausada">Pausada</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Criado por</label>
+          <select id="filterCampaignCreator" style="width:100%; padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="todos">Todos</option>
+            <option value="Nivaldo G Neto">Nivaldo G Neto</option>
+            <option value="Maria Souza">Maria Souza</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Itens por página</label>
+          <select id="filterCampaignLimit" style="width:100%; padding:10px; border-radius:4px; border:1px solid var(--border); background:var(--bg-main); color:var(--text-main);">
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+          </select>
+        </div>
+        <div class="modal-footer" style="margin-top:20px;">
+          <button type="button" class="btn-filter-outline" onclick="closeModal('campaignFilterModal')">Cancelar</button>
+          <button type="button" class="btn-filter-primary" onclick="applyCampaignFilters()">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Floating Webchat Widget Simulating Real Ouro Chat in Corner -->
+  <div id="floatingChatLauncher" style="position:fixed; bottom:24px; right:24px; width:56px; height:56px; border-radius:50%; background:#4a54f1; color:white; display:flex; align-items:center; justify-content:center; font-size:24px; cursor:pointer; box-shadow:0 4px 16px rgba(74,84,241,0.4); z-index:99; transition:transform 0.2s;" onclick="toggleFloatingWidget()">
+    <i class="fas fa-comment-dots" id="floatingChatIcon"></i>
+  </div>
+
+  <div id="floatingChatWidget" style="position:fixed; bottom:92px; right:24px; width:340px; height:460px; border-radius:16px; background:var(--bg-card); border:1px solid var(--border); box-shadow:var(--shadow-lg); z-index:99; display:none; flex-direction:column; overflow:hidden; animation:modalZoom 0.2s ease;">
+    <div class="webchat-preview-header" id="floatingWidgetHeader" style="background:#4a54f1; padding:16px;">
+      <div class="profile-avatar" style="width:32px; height:32px; font-size:12px; background:#fff; color:#4a54f1;">O</div>
+      <div style="display:flex; flex-direction:column; flex-grow:1;">
+        <span id="floatingWidgetName" style="font-size:13px; font-weight:700; color:white;">Ouro Assistant</span>
+        <span style="font-size:10px; opacity:0.8; color:white;">Online</span>
+      </div>
+      <i class="fas fa-times" style="cursor:pointer;" onclick="toggleFloatingWidget()"></i>
+    </div>
+    <div class="webchat-preview-body" id="floatingWidgetBody" style="flex-grow:1; height:auto; padding:16px; display:flex; flex-direction:column; gap:12px;">
+      <div class="webchat-preview-message bot">
+        <span id="floatingWidgetMsg">Olá! Sou a Ouro, inteligência artificial da Fuctura. Escolha uma das opções ou digite sua dúvida:<br><br>
+        1. Saber mais sobre cursos<br>
+        2. Falar com atendente<br>
+        3. Suporte técnico</span>
+      </div>
+    </div>
+    <div class="webchat-preview-input" style="background:var(--bg-card); padding:12px;">
+      <input type="text" id="floatingWidgetInput" placeholder="Digite uma mensagem..." style="flex-grow:1; border:none; background:var(--bg-main); padding:10px 14px; border-radius:20px; font-size:12px;" onkeydown="if(event.key === 'Enter') sendFloatingWidgetMessage()">
+      <button onclick="sendFloatingWidgetMessage()" style="background:transparent; border:none; color:var(--primary); padding-left:8px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+
+  <!-- ==================================================== -->
+  <!-- GLOBAL OVERLAYS: Toast, Confirm, Spotlight           -->
+  <!-- ==================================================== -->
+
+  <!-- Toast Container -->
+  <div id="toastContainer"></div>
+
+  <!-- Confirm Modal -->
+  <div class="confirm-modal-overlay" id="confirmModalOverlay">
+    <div class="confirm-modal-card">
+      <div class="confirm-modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="confirm-modal-title" id="confirmModalTitle">Confirmar ação</div>
+      <div class="confirm-modal-msg" id="confirmModalMsg">Tem certeza que deseja continuar?</div>
+      <div class="confirm-modal-actions">
+        <button class="btn-filter-outline" onclick="confirmModalCancel()" style="min-width:110px;">Cancelar</button>
+        <button class="btn-filter-primary" id="confirmModalOkBtn" onclick="confirmModalOk()" style="min-width:110px; background:var(--danger);">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Spotlight (Ctrl+K) -->
+  <div class="search-spotlight-overlay" id="searchSpotlightOverlay" onclick="if(event.target===this)closeSearchSpotlight()">
+    <div class="search-spotlight-card">
+      <div class="search-spotlight-input-row">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="spotlightInput"
+          placeholder="Navegar para... (ex: Campanhas, Equipe, Painel)"
+          oninput="renderSpotlightResults(this.value)"
+          onkeydown="handleSpotlightKeydown(event)"
+        >
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="search-spotlight-results" id="spotlightResults"></div>
+      <div class="search-spotlight-footer">
+        <span><span class="kbd">↑↓</span> navegar</span>
+        <span><span class="kbd">Enter</span> ir</span>
+        <span><span class="kbd">Esc</span> fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Replies Panel (inside chat area, rendered by JS) -->
+  <div id="quickRepliesPanel" class="quick-replies-panel"></div>
+
+  <!-- ==================================================== -->
+  <!-- APPLICATION SCRIPTS                                  -->
+  <!-- ==================================================== -->
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/campaign.js"></script>
+  <script src="js/advanced.js"></script>
+  <script>
+    // Spotlight keyboard navigation
+    function handleSpotlightKeydown(e) {
+      const items = document.querySelectorAll('.search-spotlight-item');
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        selectedSpotlightIndex = Math.min(selectedSpotlightIndex + 1, items.length - 1);
+        items.forEach((el, i) => el.classList.toggle('selected', i === selectedSpotlightIndex));
+        items[selectedSpotlightIndex]?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        selectedSpotlightIndex = Math.max(selectedSpotlightIndex - 1, 0);
+        items.forEach((el, i) => el.classList.toggle('selected', i === selectedSpotlightIndex));
+        items[selectedSpotlightIndex]?.scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        const selected = document.querySelector('.search-spotlight-item.selected');
+        if (selected) selected.click();
+      }
+    }
+
+    // Replace API Key copy alert
+    document.addEventListener('DOMContentLoaded', function() {
+      // Replace inline onclick alerts for common actions
+      document.querySelectorAll('[onclick]').forEach(el => {
+        const action = el.getAttribute('onclick');
+        if (action && action.startsWith('alert(')) {
+          const msg = action.match(/alert\('([^']*)'\)/);
+          if (msg && msg[1]) {
+            el.removeAttribute('onclick');
+            const text = msg[1];
+            el.addEventListener('click', function() {
+              if (text.includes('copiada') || text.includes('Copiar') || text.includes('Link copiado')) {
+                showToast('Copiado!', text, 'success');
+              } else if (text.includes('salv') || text.includes('Salvo')) {
+                showToast('Salvo!', text, 'success');
+              } else if (text.includes('Desconect')) {
+                showToast('Desconectado', text, 'warning');
+              } else if (text.includes('Redirecionando')) {
+                showToast('Redirecionando...', text, 'info');
+              } else {
+                showToast('Informação', text, 'info');
+              }
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
